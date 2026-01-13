@@ -1,5 +1,9 @@
 import * as admin from "firebase-admin";
 import { SessionEvent, Session } from "../types/session";
+import {
+  isAlreadyProcessed,
+  addProcessedEventId,
+} from "../helpers/idempotency";
 
 export async function ingestSession(
   event: SessionEvent
@@ -29,8 +33,16 @@ export async function ingestSession(
         // Update existing session
         const session = sessionSnap.data() as Session;
 
-        // Skip if old event
+        // Skip if already processed
+        if (isAlreadyProcessed(session, event.eventId)) {
+          return;
+        }
+
+        // Skip data update if old event, but still track it
         if (event.sequence <= session.lastEventSequence) {
+          transaction.update(sessionRef, {
+            processedEventIds: addProcessedEventId(session, event.eventId),
+          });
           return;
         }
 
