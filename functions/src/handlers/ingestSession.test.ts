@@ -60,6 +60,7 @@ describe("ingestSession", () => {
   // 2. That is probably a waste of resources why would we issue two identical upserts
   // 3. We should detect identical retries and convieniently not upsert to firestore
   test("retry duplicate: same eventId does not trigger duplicate write", async () => {
+    const consoleSpy = jest.spyOn(console, "log");
     const event = createEvent({
       sessionId: "retry-session",
       eventId: "evt-1",
@@ -70,12 +71,17 @@ describe("ingestSession", () => {
     const result1 = await ingestSession(event);
     const result2 = await ingestSession(event);
 
+    expect(consoleSpy).toHaveBeenCalledWith(
+      expect.stringContaining("duplicate_detected")
+    );
+
     expect(result1.success).toBe(true);
     expect(result2.success).toBe(true);
 
     const doc = await db.collection("sessions").doc(event.sessionId).get();
     expect(doc.data()?.totalReps).toBe(10);
     expect(doc.data()?.processedEventIds).toEqual(["evt-1"]); // Only one entry, not two
+    consoleSpy.mockRestore();
   });
 
   // How does this edge case happen?
@@ -87,6 +93,7 @@ describe("ingestSession", () => {
   // 6. Server sees sequence 1 <= lastEventSequence 2
   // 7. Server skips the data update (would overwrite newer data with older data)
   test("out-of-order: old sequence does not overwrite newer data", async () => {
+    const consoleSpy = jest.spyOn(console, "log");
     // Named by intended order, not arrival order
     const event1 = createEvent({
       sessionId: "out-of-order-session",
@@ -110,6 +117,9 @@ describe("ingestSession", () => {
     expect(doc.data()?.lastEventSequence).toBe(2);
     expect(doc.data()?.processedEventIds).toContain("evt-1");
     expect(doc.data()?.processedEventIds).toContain("evt-2");
+    expect(consoleSpy).toHaveBeenCalledWith(
+      expect.stringContaining("out_of_order_detected")
+    );
   });
 
   // How does this edgecase happen ?

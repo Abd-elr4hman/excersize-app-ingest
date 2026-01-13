@@ -35,11 +35,29 @@ export async function ingestSession(
 
         // Skip if already processed
         if (isAlreadyProcessed(session, event.eventId)) {
+          // Observability hook to detect duplication
+          console.log(
+            JSON.stringify({
+              type: "duplicate_detected",
+              sessionId: event.sessionId,
+              eventId: event.eventId,
+            })
+          );
           return;
         }
 
         // Skip data update if old event, but still track it
         if (event.sequence <= session.lastEventSequence) {
+          // Observability hook to detect out of order
+          console.log(
+            JSON.stringify({
+              type: "out_of_order_detected",
+              sessionId: event.sessionId,
+              eventId: event.eventId,
+              sequence: event.sequence,
+              lastEventSequence: session.lastEventSequence,
+            })
+          );
           transaction.update(sessionRef, {
             processedEventIds: addProcessedEventId(session, event.eventId),
           });

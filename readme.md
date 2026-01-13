@@ -1,3 +1,28 @@
+## Architecture
+
+### Alternative Solution
+
+Instead of updating aggregates on each event, we store every event as-is and compute the current state on read.
+
+### What We Get for Free
+
+| Concern         | Event Sourcing                      | Pre-computed Aggregates        |
+| --------------- | ----------------------------------- | ------------------------------ |
+| Idempotency     | Document ID = eventId (automatic)   | Manual processedEventIds check |
+| Out-of-order    | Doesn't matter, sorted on read      | Sequence check + tracking      |
+| Partial updates | Just store what came, merge on read | `??` fallback logic            |
+| Transactions    | Not needed for writes               | Required                       |
+| Audit trail     | Built-in (all events stored)        | Lost (only final state)        |
+
+### When to Use Which
+
+| Use Case            | Better Approach         |
+| ------------------- | ----------------------- |
+| Writes >> Reads     | Event sourcing          |
+| Reads >> Writes     | Pre-computed aggregates |
+| Need audit trail    | Event sourcing          |
+| Simple queries only | Pre-computed aggregates |
+
 ## Client-Server Contract
 
 ### Example Event Structure
@@ -18,6 +43,12 @@ reps?: number;
 
 ```
 
+### Key assumptions:
+
+- Each session is edited by one client at a time
+- Sequence numbers are unique and increasing per session
+- Retries use identical payload (same eventId, same sequence)
+
 ### Rules
 
 1. **sessionId**: Client generates a unique ID when starting a new workout
@@ -35,3 +66,7 @@ reps?: number;
 - Same eventId processed only once (idempotent)
 - Out-of-order arrivals won't corrupt data (higher sequence wins)
 - Partial updates won't wipe out other fields
+
+### When does this break ?
+
+- Multi-deviceUser: switches from phone to tablet mid-workout
