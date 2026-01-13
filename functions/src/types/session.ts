@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 // What gets stored in Firestore
 export interface Session {
   sessionId: string;
@@ -17,17 +19,21 @@ export interface Session {
   updatedAt: number;
 }
 
-// What the mobile client sends
-export interface SessionEvent {
-  eventId: string;
-  sessionId: string;
-  userId: string;
-  sequence: number;
-  timestamp: number;
+// Schema for incoming events
+export const SessionEventSchema = z.object({
+  eventId: z.string().min(1),
+  sessionId: z.string().min(1),
+  userId: z.string().min(1),
+  sequence: z.number().int().nonnegative(),
+  timestamp: z.number().positive(),
+  metrics: z
+    .object({
+      reps: z.number().nonnegative().optional(),
+      calories: z.number().nonnegative().optional(),
+      duration: z.number().nonnegative().optional(),
+    })
+    .optional(),
+});
 
-  metrics?: {
-    reps?: number;
-    calories?: number;
-    duration?: number;
-  };
-}
+// Infer TypeScript type from schema
+export type SessionEvent = z.infer<typeof SessionEventSchema>;
