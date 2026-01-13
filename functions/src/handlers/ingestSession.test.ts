@@ -46,6 +46,7 @@ describe("ingestSession", () => {
     expect(doc.data()?.totalCalories).toBe(50);
   });
 
+  // Retry duplicate
   // How does this edge case happen?
   // 1. Client sends Event (sequence: 1, eventId: "evt-1")
   // 2. Server receives it
@@ -84,6 +85,7 @@ describe("ingestSession", () => {
     consoleSpy.mockRestore();
   });
 
+  // Out of order
   // How does this edge case happen?
   // 1. Client sends Event A (sequence: 1, eventId: "evt-1", reps: 10)
   // 2. Client sends Event B (sequence: 2, eventId: "evt-2", reps: 20)
@@ -122,6 +124,7 @@ describe("ingestSession", () => {
     );
   });
 
+  // Partial update
   // How does this edgecase happen ?
   // 1. Client sends Event A (sequence: 1, metrics: { reps: 10, calories: 100, duration: 60 })
   // 2. Server processes Event A: totalReps = 10, totalCalories = 100, totalDuration = 60

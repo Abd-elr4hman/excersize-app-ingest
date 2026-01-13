@@ -1,0 +1,242 @@
+{
+	"info": {
+		"_postman_id": "ee37f946-7269-4815-ac61-0418cca99bb6",
+		"name": "exercise-app",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "20861561"
+	},
+	"item": [
+		{
+			"name": "upsert",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"eventId\": \"evt-1\",\n    \"sessionId\": \"session-123\",\n    \"userId\": \"user-456\",\n    \"sequence\": 1,\n    \"timestamp\": 1234567890,\n    \"metrics\": { \"reps\": 10, \"calories\": 50, \"duration\": 120 }\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5001/{{YOUR_PROJECT_ID}}/us-central1/ingestSessionEvent",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"{{YOUR_PROJECT_ID}}",
+						"us-central1",
+						"ingestSessionEvent"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "happy-path",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"eventId\": \"evt-1\",\n    \"sessionId\": \"session-123\",\n    \"userId\": \"user-456\",\n    \"sequence\": 1,\n    \"timestamp\": 1234567890,\n    \"metrics\": { \"reps\": 10, \"calories\": 50, \"duration\": 120 }\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5001/{{YOUR_PROJECT_ID}}/us-central1/ingestSessionEvent",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5001",
+							"path": [
+								"{{YOUR_PROJECT_ID}}",
+								"us-central1",
+								"ingestSessionEvent"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				},
+				{
+					"name": "no-event-id",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"sessionId\": \"session-123\",\n    \"userId\": \"user-456\",\n    \"sequence\": 1,\n    \"timestamp\": 1234567890,\n    \"metrics\": { \"reps\": 10, \"calories\": 50, \"duration\": 120 }\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5001/{{YOUR_PROJECT_ID}}/us-central1/ingestSessionEvent",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5001",
+							"path": [
+								"{{YOUR_PROJECT_ID}}",
+								"us-central1",
+								"ingestSessionEvent"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				},
+				{
+					"name": "no-sessionId-userId",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"eventId\": \"evt-1\",\n    \"sequence\": 1,\n    \"timestamp\": 1234567890,\n    \"metrics\": { \"reps\": 10, \"calories\": 50, \"duration\": 120 }\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5001/{{YOUR_PROJECT_ID}}/us-central1/ingestSessionEvent",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5001",
+							"path": [
+								"{{YOUR_PROJECT_ID}}",
+								"us-central1",
+								"ingestSessionEvent"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				},
+				{
+					"name": "negative-sequence",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"eventId\": \"evt-1\",\n    \"sessionId\": \"session-123\",\n    \"userId\": \"user-456\",\n    \"sequence\": -91,\n    \"timestamp\": 1234567890,\n    \"metrics\": { \"reps\": 10, \"calories\": 50, \"duration\": 120 }\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5001/{{YOUR_PROJECT_ID}}/us-central1/ingestSessionEvent",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5001",
+							"path": [
+								"{{YOUR_PROJECT_ID}}",
+								"us-central1",
+								"ingestSessionEvent"
+							]
+						}
+					},
+					"_postman_previewlanguage": "",
+					"header": [],
+					"cookie": [
+						{
+							"expires": "Invalid Date",
+							"domain": "",
+							"path": ""
+						}
+					],
+					"body": ""
+				},
+				{
+					"name": "string-timestamp",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"eventId\": \"evt-1\",\n    \"sessionId\": \"session-123\",\n    \"userId\": \"user-456\",\n    \"sequence\": 1,\n    \"timestamp\": \"1234567890\",\n    \"metrics\": { \"reps\": 10, \"calories\": 50, \"duration\": 120 }\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5001/{{YOUR_PROJECT_ID}}/us-central1/ingestSessionEvent",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5001",
+							"path": [
+								"{{YOUR_PROJECT_ID}}",
+								"us-central1",
+								"ingestSessionEvent"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		}
+	]
+}
