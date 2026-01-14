@@ -1,6 +1,6 @@
 import { initializeApp, deleteApp, App } from "firebase-admin/app";
 import { getFirestore, Firestore } from "firebase-admin/firestore";
-import { ingestSession } from "./ingestSession";
+import { ingestSession } from "../handlers/ingestSession";
 import { SessionEvent } from "../types/session";
 
 let app: App;
